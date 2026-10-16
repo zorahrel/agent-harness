@@ -22,6 +22,10 @@ risultato, decidi tu e vai avanti senza chiedere.
 
 Ordine: prima i bivi da cui dipendono gli altri. Una risposta che ne chiude tre a valle vale tre giri.
 
+Prima di chiudere, una domanda in più a te stesso: **cosa farebbe il miglior professionista del
+campo che l'utente non sta chiedendo?** Se la risposta cambia il lavoro, diventa un bivio da porre;
+se no, non si nomina (da Felix Rieseberg, «How to be more ambitious», 10/2026).
+
 **Ti fermi** quando ogni ramo è risolto o esplicitamente rimandato. Chiudi con la sintesi, e quella
 sintesi ha una forma precisa — **GOAL** (una frase) / **FUORI** (cosa resta fuori dal recinto) /
 **BARRA** (il comando che esce non-zero, la misura, l'artefatto di riferimento) / **PROVA** /
