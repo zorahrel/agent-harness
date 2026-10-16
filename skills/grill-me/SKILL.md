@@ -4,8 +4,11 @@ description: |
   Interroga l'utente senza pietà su un piano, un design o un goal finché non resta nessun bivio aperto:
   una domanda alla volta, ognuna con la risposta consigliata in cima. Usa questa skill quando l'utente
   dice "/grill-me", "grillami", "interrogami", "grill me", "stress-testa questo piano", "fammi le
-  domande giuste prima di partire". NON usarla per rivedere codice già scritto (per quello /code-review),
-  né quando l'utente ha già dato una spec completa: lì si parte e basta.
+  domande giuste prima di partire". Invocala DA SOLA, senza che venga nominata, quando la richiesta è
+  vaga ("rendilo solido", "vedi se c'è altro"), apre un lavoro lungo a più pezzi o mette tante cose
+  insieme, E restano almeno 2 bivi che codice e memoria non risolvono. NON usarla per rivedere codice
+  già scritto (per quello /code-review), né per compiti chiari o brevi, né quando l'utente ha già dato
+  una spec completa: lì si parte e basta.
 ---
 
 # grill-me
