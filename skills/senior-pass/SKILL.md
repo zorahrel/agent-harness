@@ -9,6 +9,18 @@ description: |
   "audita e sistema", "portalo a livello produzione", "fai tutto quello che serve".
   NON usarla per scrivere una feature nuova, né per un fix banale (typo, one-liner): lì si
   aggiusta e basta. NON usarla su un repo vuoto: serve codice da leggere.
+hooks:
+  Stop:
+    - hooks:
+        - type: prompt
+          timeout: 30
+          prompt: |
+            Decidi se Claude può chiudere il turno. Dati del turno (JSON): $ARGUMENTS
+            Giudica solo last_assistant_message.
+            Rispondi {"ok": true} se vale una di queste: non dichiara lavoro finito (è una domanda o un aggiornamento intermedio); ogni cosa data per fatta ha accanto la sua prova (comando con exit code, misura letta, percorso di screenshot o video); nomina un blocco specifico (comando, file o errore preciso); chiede ad Attilio una decisione su spesa, pubblico, cose irreversibili o dati di persone vere.
+            Rispondi {"ok": false, "reason": "<cosa manca, una riga>"} se dichiara fatto, risolto, funziona o verde senza la prova accanto, oppure chiude con passi che Claude poteva fare da solo («prossimi passi», «puoi lanciare», «se vuoi faccio»).
+            Se stop_hook_active è true e il messaggio ora spiega perché la prova manca, {"ok": true}.
+            Solo il JSON, niente altro.
 ---
 
 # senior-pass

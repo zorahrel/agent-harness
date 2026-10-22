@@ -2,6 +2,18 @@
 name: vai
 description: Procedi autonomamente su tutto — solido e pulito, verifica, committa, riporta a fine
 argument-hint: [scope opzionale, es. "solo il bug X"]
+hooks:
+  Stop:
+    - hooks:
+        - type: prompt
+          timeout: 30
+          prompt: |
+            Decidi se Claude può chiudere il turno. Dati del turno (JSON): $ARGUMENTS
+            Giudica solo last_assistant_message.
+            Rispondi {"ok": true} se vale una di queste: non dichiara lavoro finito (è una domanda o un aggiornamento intermedio); ogni cosa data per fatta ha accanto la sua prova (comando con exit code, misura letta, percorso di screenshot o video); nomina un blocco specifico (comando, file o errore preciso); chiede ad Attilio una decisione su spesa, pubblico, cose irreversibili o dati di persone vere.
+            Rispondi {"ok": false, "reason": "<cosa manca, una riga>"} se dichiara fatto, risolto, funziona o verde senza la prova accanto, oppure chiude con passi che Claude poteva fare da solo («prossimi passi», «puoi lanciare», «se vuoi faccio»).
+            Se stop_hook_active è true e il messaggio ora spiega perché la prova manca, {"ok": true}.
+            Solo il JSON, niente altro.
 ---
 
 Procedi autonomamente e fino in fondo su tutto il lavoro pendente o implicito $ARGUMENTS. Regole:
@@ -14,6 +26,5 @@ Procedi autonomamente e fino in fondo su tutto il lavoro pendente o implicito $A
 - **Commit**: committa il lavoro a step logici. Messaggi in italiano, imperativi. MAI trailer `Co-Authored-By:` né righe "Generated with Claude Code". `trash` > `rm`.
 - **Deploy**: per modifiche server applica via `launchctl kickstart -k` (mai bootout).
 - **Riporta a fine**: max 600 caratteri fuori dal codice, niente liste annidate. Riga 1: com'è finita. Poi un esito per riga con la sua prova (run, exit code, misura), mai l'elenco dei passi: la completezza la prova il comando. Se resta qualcosa che dipende da me (secret, push, merge, decisione), 1-3 punti numerati col consigliato per primo. Una decisione aperta si incolla, una riga per scelta con «ok / ok ma 2 no», mai «rileggi il file». Notificami quando è finito o se sei davvero bloccato.
-- **Change openspec senza sì**: prima di scrivere codice su `openspec/changes/<nome>`, esegui `grep -qx 'status: approved' openspec/changes/<nome>/.openspec.yaml`. Se esce non-zero, non è un passo reversibile che decidi tu: incolla il blocco `## Da decidere` e fermati su quella change. Il resto del lavoro prosegue. Una card che nomina la change e chiede di implementarla vale come sì.
 
 Non fermarti a metà per chiedere "vado avanti?" — vai avanti.
