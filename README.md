@@ -1,5 +1,7 @@
 # agent-harness
 
+> **Archiviato il 31/10/2026.** Skill, comandi, workflow e strumenti ora stanno in [zorahrel/jarvis](https://github.com/zorahrel/jarvis). Questo repo resta leggibile ma non si aggiorna più.
+
 Skill, regole e strumenti per gli agenti AI che lavorano da soli per ore:
 [Claude Code](https://claude.com/claude-code), Codex, OpenClaw, Muse, jcode.
 Si chiamava `claude-harness`, ma quasi tutto qui funziona con qualunque agente:
