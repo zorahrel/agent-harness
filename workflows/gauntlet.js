@@ -73,7 +73,8 @@ async function spawn(prompt, opts) {
       log(`agent type '${agentType}' not installed — using the default workflow subagent (see ~/.claude/agents/${agentType}.md)`)
     }
   }
-  return agent(prompt, rest)
+  // Il ripiego deve dichiarare il modello: senza eredita Opus. Solo il verifier lo tiene.
+  return agent(prompt, agentType === 'verifier' ? rest : { model: 'sonnet', ...rest })
 }
 
 const PIECE_SCHEMA = {
@@ -334,7 +335,7 @@ async function runPiece(piece) {
     // policy calls this out explicitly: never rerun an unchanged failed gate.
     // Only trust it when the critic actually reported a fingerprint; a missing
     // diffStat is unknown, not "unchanged".
-    const state = verdict.diffStat != null ? `${verdict.diffStat} ${defects.join('|')}` : null
+    const state = verdict.diffStat != null ? `${verdict.diffStat}\x00${defects.join('|')}` : null
     // Con due fotografie il confronto è esatto: stesso sha = il worker non ha
     // toccato niente, qualunque sia il testo dei difetti (dal round 2 li scrive un
     // altro agente, con altre parole). diffStat + difetti resta solo per chi non
